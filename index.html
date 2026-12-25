@@ -861,7 +861,7 @@
                 </span>
             </div>
             <audio id="music" loop="loop" autoplay="autoplay">
-                <source src="https://krafta-visio.github.io/katalog-undangan-web/assets/a7f95d077012b3f3b41736f5bdd87e1e.mp3">
+                <source src="assets/lagu.mp3">
             </audio>
             <div id="workspace-container" class="position-fixed h-100 w-100" style="overflow: hidden;">
                 <div id="panZoom" class="position-fixed h-100 w-100" style="inset: 0px; transform-origin: 50% 50%; transform: scale(0.824728) translate(0px, 0px);">
@@ -1202,6 +1202,7 @@
                                                 </div>
                                             </div>
                                         </li>
+										-->
 
 										
 										
@@ -1213,29 +1214,78 @@
                                                 </div>
                                                 <div class="d-flex justify-content-center align-items-center" style="height: 100%;">
                                                     <div width="100%">
-                                                        <div class="font-latin text-center color-accent h4 mb-2 editable animate__animated animate__fadeInDown animate__slower">Contact Person</div>
+                                                        <div class="font-latin text-center color-accent h4 mb-2 editable animate__animated animate__fadeInDown animate__slower">Wedding Gift</div>
                                                         <div class="editable mb-4 text-center animate__animated animate__fadeInUp animate__slower">
-                                                            Hubungi Contact Person kami jika ada hal<br>yang ingin ditanyakan.
+                                                            Doa Restu Anda merupakan karunia yang sangat berarti bagi kami. Dan jika memberi adalah ungkapan tanda kasih Anda, Anda dapat memberi kado secara cashless.
                                                         </div>
-                                                        <div class="text-center animate__animated animate__fadeInUp animate__slower mb-4">
-                                                            <div class="image-editable animate__animated animate__fadeInUp animate__slower" style="height: 100px; width: 100px; margin: auto auto 10px; border-radius: 100%; overflow: hidden;">
-                                                                <img src="assets/32840-gallery-1681321795.jpg" draggable="false" style="width: 100%; height: 100%; object-fit: cover;">
-                                                            </div>
-                                                            <div class="editable font-latin color-accent h4 mb-2 animate__animated animate__fadeInUp animate__slower" style="font-size: 28.8px;">Deasy</div>
-                                                            <a href="https://wa.me/6281250335095" target="_blank" draggable="false" class="link btn btn-primary rounded-pill animate__animated animate__fadeInUp animate__slower">WA 0812-2345-6789</a>
-                                                        </div>
-                                                        <div class="text-center animate__animated animate__fadeInUp animate__slower">
-                                                            <div class="image-editable animate__animated animate__fadeInUp animate__slower" style="height: 100px; width: 100px; margin: auto auto 10px; border-radius: 100%; overflow: hidden;">
-                                                                <img src="assets/32840-gallery-1681321787.jpg" draggable="false" style="width: 100%; height: 100%; object-fit: cover;">
-                                                            </div>
-                                                            <div class="editable font-latin color-accent h4 mb-2 animate__animated animate__fadeInUp animate__slower" style="font-size: 28.8px;">Rama</div>
-                                                            <a href="https://wa.me/6281250335095" target="_blank" draggable="false" class="link btn btn-primary rounded-pill animate__animated animate__fadeInUp animate__slower">WA 0812-3456-7890</a>
-                                                        </div>
+                                                        
+														<div class="text-center animate__animated animate__fadeInUp animate__slower mb-4">
+
+															<!-- Kotak Rekening Seabank -->
+															<div class="card border-0 shadow-sm rounded-4 mt-4 mx-auto animate__animated animate__fadeInUp animate__slower" style="max-width: 340px;">
+																<div class="card-body p-3">
+																	<!-- Logo Bank Seabank -->
+																	<div class="d-flex justify-content-center mb-2">
+																		<img src="assets/SeaBank.svg.webp" alt="Seabank" draggable="false" style="height: 40px; object-fit: contain;">
+																	</div>
+
+																	<!-- Label -->
+																	<div class="text-muted small mb-1">Transfer ke Rekening Seabank</div>
+
+																	<!-- Nomor Rekening -->
+																	<div class="fw-bold mb-1" style="font-size: 22px; letter-spacing: 1px;" id="norek-seabank">901773833674</div>
+
+																	<!-- Nama Pemilik Rekening -->
+																	<div class="text-muted small mb-3">a.n. Marta Halisu</div>
+
+																	<!-- Tombol Salin -->
+																	<button type="button" class="btn btn-success rounded-pill w-100" onclick="copyNorekSeabank(this)">
+																		📋 Salin Nomor Seabank
+																	</button>
+																</div>
+															</div>
+														</div>
+
+														<script>
+														function copyNorekSeabank(btn) {
+															var norek = document.getElementById('norek-seabank').innerText.trim();
+															if (navigator.clipboard && window.isSecureContext) {
+																navigator.clipboard.writeText(norek).then(function () {
+																	showCopied(btn);
+																});
+															} else {
+																// Fallback untuk browser lama
+																var textArea = document.createElement("textarea");
+																textArea.value = norek;
+																textArea.style.position = "fixed";
+																textArea.style.top = "-9999px";
+																document.body.appendChild(textArea);
+																textArea.focus();
+																textArea.select();
+																try { document.execCommand('copy'); showCopied(btn); } catch (e) { alert('Gagal menyalin: ' + norek); }
+																document.body.removeChild(textArea);
+															}
+														}
+
+														function showCopied(btn) {
+															var original = btn.innerHTML;
+															btn.innerHTML = '✅ Nomor Tersalin!';
+															btn.classList.remove('btn-success');
+															btn.classList.add('btn-dark');
+															setTimeout(function () {
+																btn.innerHTML = original;
+																btn.classList.remove('btn-dark');
+																btn.classList.add('btn-success');
+															}, 2000);
+														}
+														</script>
+														
                                                     </div>
                                                 </div>
                                             </div>
                                         </li>
 										
+										<!--
                                         <li class="satumomen_slide" style="display: none;">
                                             <div class="container-mobile" style="background-image: url(&quot;assets/bg.jpg&quot;);">
                                                 <div class="frame">
@@ -1441,14 +1491,20 @@
                                             <path d="M11.905 20H6.113C3.691 20 2 18.33 2 15.94V9.06C2 6.67 3.691 5 6.113 5h5.792c2.422 0 4.113 1.669 4.113 4.06v6.88c0 2.39-1.69 4.06-4.113 4.06Z" fill="currentColor"></path>
                                         </svg>
                                         <span>Live</span>
-                                    </li>									
+                                    </li>		
+									-->
+									
+
+									
                                     <li class="satumomen_menu_item" style="max-width: 82.8px;">
                                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path opacity=".4" d="M12.02 2C6.21 2 2 6.74 2 12c0 1.68.49 3.41 1.35 4.99.16.26.18.59.07.9l-.67 2.24c-.15.54.31.94.82.78l2.02-.6c.55-.18.98.05 1.491.36 1.46.86 3.279 1.3 4.919 1.3 4.96 0 10-3.83 10-10C22 6.65 17.7 2 12.02 2Z" fill="currentColor"></path>
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.98 13.29c-.71-.01-1.28-.58-1.28-1.29 0-.7.58-1.28 1.28-1.27.71 0 1.28.57 1.28 1.28 0 .7-.57 1.28-1.28 1.28Zm-4.61 0c-.7 0-1.28-.58-1.28-1.28 0-.71.57-1.28 1.28-1.28.71 0 1.28.57 1.28 1.28 0 .7-.57 1.27-1.28 1.28Zm7.94-1.28c0 .7.57 1.28 1.28 1.28.71 0 1.28-.58 1.28-1.28 0-.71-.57-1.28-1.28-1.28-.71 0-1.28.57-1.28 1.28Z" fill="currentColor"></path>
                                         </svg>
-                                        <span>Contact</span>
+                                        <span>Gift</span>
                                     </li>
+									
+									<!--
                                     <li class="satumomen_menu_item" style="max-width: 82.8px;">
                                         <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path opacity=".4" d="M12.086 22a.781.781 0 0 1-.359-.086L8.126 20.05c-1.022-.53-1.821-1.124-2.445-1.816a8.243 8.243 0 0 1-2.139-5.474L3.5 6.124a1.813 1.813 0 0 1 1.228-1.712l6.613-2.305c.392-.14.83-.142 1.23-.007l6.637 2.227c.743.248 1.245.93 1.25 1.695l.042 6.64a8.243 8.243 0 0 1-2.066 5.496c-.617.702-1.41 1.305-2.421 1.845l-3.57 1.906a.765.765 0 0 1-.357.091Z" fill="currentColor"></path>
